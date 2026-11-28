@@ -1,0 +1,42 @@
+[
+  {
+    "id": "deliver",
+    "category": "Personal Project",
+    "date": "2026",
+    "title": "DELIVER",
+    "description": "A space delivery and survival game involving spaceship preparation, resource management, fuel calculations, combat and navigation.",
+    "media": [],
+    "tags": ["Unity", "C#", "Procedural Generation", "Gameplay"],
+    "extra": {}
+  },
+  {
+    "id": "forest-rain",
+    "category": "Personal Project",
+    "date": "2026",
+    "title": "FOREST RAIN",
+    "description": "An environmental simulation involving forest environments, rainfall and atmospheric effects.",
+    "media": [],
+    "tags": ["Unreal Engine", "Blueprints", "Particle Systems"],
+    "extra": {}
+  },
+  {
+    "id": "galaxy-generator",
+    "category": "Personal Project",
+    "date": "2026",
+    "title": "GALAXY GENERATOR",
+    "description": "A procedural galaxy generation experiment for interactive space environments.",
+    "media": [],
+    "tags": ["Three.js", "WebGL", "Procedural Generation"],
+    "extra": {}
+  },
+  {
+    "id": "mr-experiments",
+    "category": "Personal Project",
+    "date": "2026",
+    "title": "MIXED REALITY EXPERIMENTS",
+    "description": "Interactive experiments involving Unity, spatial interfaces and immersive environments.",
+    "media": [],
+    "tags": ["Unity", "XR Interaction Toolkit", "Meta Quest"],
+    "extra": {}
+  }
+]
