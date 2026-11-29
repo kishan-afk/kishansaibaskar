@@ -54,9 +54,11 @@ const projects = [
   }
 ];
 
+/* Scroll arrows only appear when a gallery has at least this many items */
+const GALLERY_ARROWS_MIN_ITEMS = 4;
+
 /* ============================================================
-   Helpers (only defined if another script hasn't already
-   provided them, so this won't clash with your main.js)
+   Helpers
    ============================================================ */
 
 if (typeof window.escHtml !== 'function') {
@@ -82,55 +84,231 @@ if (typeof window.makeLink !== 'function') {
   };
 }
 
-/* Minimal lightbox fallback — used only if your site has no openModal() */
-if (typeof window.openModal !== 'function') {
-  window.openModal = function (project, startIdx) {
-    let idx = startIdx;
-    const overlay = document.createElement('div');
-    overlay.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;padding:24px;';
-    const stage = document.createElement('div');
-    stage.style.cssText = 'max-width:90vw;max-height:85vh;display:flex;align-items:center;justify-content:center;';
-    overlay.appendChild(stage);
+const isVideoSrc = src => /\.(mp4|webm|ogg|mov)$/i.test(src);
 
-    const show = () => {
-      const item = project.images[idx];
-      stage.innerHTML = /\.(mp4|webm|ogg)$/i.test(item.src)
-        ? `<video src="${encodeURI(item.src)}" controls autoplay style="max-width:90vw;max-height:85vh"></video>`
-        : `<img src="${encodeURI(item.src)}" alt="${escHtml(item.alt)}" style="max-width:90vw;max-height:85vh">`;
-    };
-    const close = () => { overlay.remove(); document.removeEventListener('keydown', onKey); };
-    const onKey = e => {
-      if (e.key === 'Escape') close();
-      if (e.key === 'ArrowRight') { idx = (idx + 1) % project.images.length; show(); }
-      if (e.key === 'ArrowLeft') { idx = (idx - 1 + project.images.length) % project.images.length; show(); }
-    };
-    overlay.addEventListener('click', e => { if (e.target === overlay) close(); });
-    document.addEventListener('keydown', onKey);
-    show();
-    document.body.appendChild(overlay);
-  };
+/* Builds a list of likely URLs for a file so a wrong extension, a
+   different folder spelling ("war horn" vs "warhorn") or different
+   casing doesn't leave the gallery empty. The first entry is always
+   the exact path you wrote. */
+function buildCandidates(raw) {
+  const slash = raw.lastIndexOf('/');
+  const dir = raw.slice(0, slash);
+  const file = raw.slice(slash + 1);
+  const dot = file.lastIndexOf('.');
+  const base = dot > -1 ? file.slice(0, dot) : file;
+  const ext = dot > -1 ? file.slice(dot + 1) : '';
+
+  const uniq = arr => Array.from(new Set(arr));
+  const exts = uniq(
+    isVideoSrc(raw)
+      ? [ext, ext.toLowerCase(), 'mp4', 'webm', 'mov']
+      : [ext, ext.toLowerCase(), ext.toUpperCase(), 'jpg', 'jpeg', 'png', 'webp']
+  ).filter(Boolean);
+
+  const parts = dir.split('/');
+  const last = parts.pop();
+  const prefix = parts.join('/');
+  const folders = uniq([
+    last,
+    last.replace(/ /g, ''),
+    last.replace(/ /g, '-'),
+    last.replace(/ /g, '_'),
+    last.toLowerCase(),
+    last.toLowerCase().replace(/ /g, ''),
+    last.toLowerCase().replace(/ /g, '-'),
+    last.toLowerCase().replace(/ /g, '_')
+  ]);
+
+  const out = [];
+  folders.forEach(f => exts.forEach(e => out.push(encodeURI(`${prefix}/${f}/${base}.${e}`))));
+  return uniq(out);
 }
 
-/* ── Render all cards ── */
+/* Sets el.src, cycling through candidate URLs until one loads */
+function loadWithFallback(el, raw, onFail) {
+  const list = buildCandidates(raw);
+  const video = el.tagName === 'VIDEO';
+  let i = 0;
+  el.addEventListener('error', () => {
+    i++;
+    if (i < list.length) {
+      el.src = list[i];
+    } else {
+      console.warn('[projects.js] could not load any variant of:', raw);
+      if (onFail) onFail();
+    }
+  });
+  el.addEventListener(video ? 'loadeddata' : 'load', () => {
+    if (i > 0) console.info(`[projects.js] "${raw}" actually lives at "${decodeURI(list[i])}" — update the path in the projects array.`);
+  }, { once: true });
+  el.src = list[0];
+}
+
+/* ============================================================
+   Detail modal: media on the left, full description on the right
+   ============================================================ */
+
+function injectModalStyles() {
+  if (document.getElementById('pm-styles')) return;
+  const css = `
+  .pm-overlay{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.88);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;transition:opacity .25s ease}
+  .pm-overlay.pm-open{opacity:1}
+  .pm-dialog{position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr);width:min(1280px,100%);height:min(780px,100%);background:#0f0f0f;border:1px solid rgba(255,255,255,.12);overflow:hidden;transform:translateY(16px) scale(.98);transition:transform .3s ease}
+  .pm-overlay.pm-open .pm-dialog{transform:none}
+  .pm-media{position:relative;display:flex;align-items:center;justify-content:center;background:#050505;min-height:0;min-width:0}
+  .pm-stage{width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:16px}
+  .pm-stage img,.pm-stage video{max-width:100%;max-height:100%;object-fit:contain;display:block}
+  .pm-missing{color:#777;font-family:monospace;font-size:13px;text-align:center;padding:24px}
+  .pm-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;background:rgba(15,15,15,.85);color:#fff;border:1px solid rgba(255,255,255,.2);cursor:pointer;font-size:20px;line-height:1}
+  .pm-nav:hover{border-color:var(--accent,#ff4d00);color:var(--accent,#ff4d00)}
+  .pm-prev{left:12px}.pm-next{right:12px}
+  .pm-counter{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);font-family:monospace;font-size:12px;letter-spacing:.1em;color:#aaa;background:rgba(0,0,0,.6);padding:4px 10px}
+  .pm-info{padding:36px 32px 32px;overflow-y:auto;border-left:1px solid rgba(255,255,255,.1);color:#d8d8d8}
+  .pm-meta{display:flex;gap:12px;flex-wrap:wrap;font-family:monospace;font-size:12px;letter-spacing:.08em;margin-bottom:12px}
+  .pm-cat{color:var(--accent,#ff4d00);text-transform:uppercase}
+  .pm-year{color:#777}
+  .pm-title{font-size:26px;line-height:1.2;color:#fff;margin:0 0 20px}
+  .pm-info h4{font-family:monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent,#ff4d00);margin:24px 0 8px;font-weight:400}
+  .pm-info p{font-size:15px;line-height:1.7;margin:0;color:#bdbdbd}
+  .pm-caption{font-size:13px;color:#888;margin-bottom:16px;font-style:italic}
+  .pm-tags{display:flex;flex-wrap:wrap;gap:8px}
+  .pm-tags span{border:1px solid var(--accent,#ff4d00);color:var(--accent,#ff4d00);font-family:monospace;font-size:12px;padding:4px 10px}
+  .pm-links{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+  .pm-links a{border:1px solid rgba(255,255,255,.25);color:#fff;font-family:monospace;font-size:12px;letter-spacing:.1em;padding:8px 14px;text-decoration:none}
+  .pm-links a:hover{border-color:var(--accent,#ff4d00);color:var(--accent,#ff4d00)}
+  .pm-close{position:absolute;top:10px;right:10px;z-index:3;width:38px;height:38px;background:rgba(15,15,15,.9);color:#fff;border:1px solid rgba(255,255,255,.2);cursor:pointer;font-size:18px}
+  .pm-close:hover{border-color:var(--accent,#ff4d00);color:var(--accent,#ff4d00)}
+  .pm-info-anim{animation:pmSlide .35s ease both}
+  @keyframes pmSlide{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+  @media (max-width:860px){
+    .pm-overlay{padding:0}
+    .pm-dialog{grid-template-columns:1fr;grid-template-rows:minmax(0,45%) minmax(0,55%);height:100%}
+    .pm-info{border-left:0;border-top:1px solid rgba(255,255,255,.1);padding:24px 20px}
+  }`;
+  const style = document.createElement('style');
+  style.id = 'pm-styles';
+  style.textContent = css;
+  document.head.appendChild(style);
+}
+
+function openProjectModal(project, startIdx) {
+  injectModalStyles();
+  let idx = startIdx;
+  const total = project.images.length;
+  const prevFocus = document.activeElement;
+
+  const overlay = document.createElement('div');
+  overlay.className = 'pm-overlay';
+  overlay.setAttribute('role', 'dialog');
+  overlay.setAttribute('aria-modal', 'true');
+  overlay.setAttribute('aria-label', project.title);
+
+  const links = [];
+  if (project.github) links.push(`<a href="${escHtml(project.github)}" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>`);
+  if (project.demo) links.push(`<a href="${escHtml(project.demo)}" target="_blank" rel="noopener noreferrer">DEMO ↗</a>`);
+
+  overlay.innerHTML = `
+    <div class="pm-dialog">
+      <button class="pm-close" aria-label="Close">✕</button>
+      <div class="pm-media">
+        <div class="pm-stage"></div>
+        ${total > 1 ? `<button class="pm-nav pm-prev" aria-label="Previous">&#8592;</button>
+        <button class="pm-nav pm-next" aria-label="Next">&#8594;</button>` : ''}
+        <div class="pm-counter"></div>
+      </div>
+      <div class="pm-info">
+        <div class="pm-info-anim">
+          <div class="pm-meta">
+            <span class="pm-cat">${escHtml(project.category)}</span>
+            <span class="pm-year">${escHtml(project.year)}</span>
+          </div>
+          <h3 class="pm-title">${escHtml(project.title)}</h3>
+          <div class="pm-caption"></div>
+          <h4>Overview</h4>
+          <p>${escHtml(project.description || project.shortDescription)}</p>
+          ${project.contribution ? `<h4>My contribution</h4><p>${escHtml(project.contribution)}</p>` : ''}
+          <h4>Technologies</h4>
+          <div class="pm-tags">${(project.technologies || []).map(t => `<span>${escHtml(t)}</span>`).join('')}</div>
+          ${links.length ? `<div class="pm-links">${links.join('')}</div>` : ''}
+        </div>
+      </div>
+    </div>`;
+
+  const stage = overlay.querySelector('.pm-stage');
+  const counter = overlay.querySelector('.pm-counter');
+  const caption = overlay.querySelector('.pm-caption');
+
+  function show() {
+    const item = project.images[idx];
+    stage.innerHTML = '';
+    let el;
+    if (isVideoSrc(item.src)) {
+      el = document.createElement('video');
+      el.controls = true;
+      el.autoplay = true;
+      el.loop = true;
+      el.muted = true;
+      el.playsInline = true;
+    } else {
+      el = document.createElement('img');
+      el.alt = item.alt;
+    }
+    stage.appendChild(el);
+    loadWithFallback(el, item.src, () => {
+      stage.innerHTML = `<div class="pm-missing">${escHtml(item.alt)}<br>(file not found)</div>`;
+    });
+    counter.textContent = `${idx + 1} / ${total}`;
+    caption.textContent = item.alt;
+  }
+
+  const step = d => { idx = (idx + d + total) % total; show(); };
+  const close = () => {
+    document.removeEventListener('keydown', onKey);
+    document.body.style.overflow = '';
+    overlay.classList.remove('pm-open');
+    setTimeout(() => overlay.remove(), 250);
+    if (prevFocus && prevFocus.focus) prevFocus.focus();
+  };
+  function onKey(e) {
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowRight' && total > 1) step(1);
+    else if (e.key === 'ArrowLeft' && total > 1) step(-1);
+  }
+
+  overlay.addEventListener('click', e => { if (e.target === overlay) close(); });
+  overlay.querySelector('.pm-close').addEventListener('click', close);
+  const p = overlay.querySelector('.pm-prev'), n = overlay.querySelector('.pm-next');
+  if (p) p.addEventListener('click', () => step(-1));
+  if (n) n.addEventListener('click', () => step(1));
+
+  document.addEventListener('keydown', onKey);
+  document.body.style.overflow = 'hidden';
+  document.body.appendChild(overlay);
+  show();
+  requestAnimationFrame(() => overlay.classList.add('pm-open'));
+  overlay.querySelector('.pm-close').focus();
+}
+
+/* ============================================================
+   Render cards
+   ============================================================ */
+
 function renderProjects() {
   const list = document.getElementById('projects-list');
   if (!list) {
     console.error('[projects.js] #projects-list not found in the HTML');
     return;
   }
-  list.innerHTML = ''; // prevents duplicates if called twice
+  list.innerHTML = '';
 
   projects.forEach(project => {
     try {
       list.appendChild(createCard(project));
     } catch (err) {
-      // one broken project no longer blanks the whole section
       console.error('[projects.js] failed to render', project.id, err);
     }
   });
 
-  // If your CSS hides cards until a scroll-reveal observer shows them,
-  // cards added after page load never get observed. Make them visible.
   list.querySelectorAll('.project-card').forEach(card => {
     card.classList.add('visible', 'is-visible', 'revealed', 'in-view');
     card.style.opacity = '1';
@@ -138,14 +316,12 @@ function renderProjects() {
   });
 }
 
-/* ── Build one card ── */
 function createCard(project) {
   const article = document.createElement('article');
   article.className = 'project-card';
   article.setAttribute('role', 'listitem');
   article.id = project.id;
 
-  // Top bar
   const top = document.createElement('div');
   top.className = 'project-card-top';
 
@@ -166,15 +342,12 @@ function createCard(project) {
   top.appendChild(info);
   top.appendChild(actions);
 
-  // Short description
   const desc = document.createElement('p');
   desc.className = 'project-desc';
   desc.textContent = project.shortDescription;
 
-  // Gallery
   const gallerySection = createGallery(project);
 
-  // Tech tags
   const foot = document.createElement('div');
   foot.className = 'project-card-foot';
   (project.technologies || []).forEach(t => {
@@ -188,11 +361,9 @@ function createCard(project) {
   article.appendChild(desc);
   article.appendChild(gallerySection);
   article.appendChild(foot);
-
   return article;
 }
 
-/* ── Gallery with drag + touch scrolling ── */
 function createGallery(project) {
   const wrap = document.createElement('div');
   wrap.className = 'gallery-wrap';
@@ -209,82 +380,90 @@ function createGallery(project) {
     imgWrap.className = 'gallery-img-wrap';
     imgWrap.setAttribute('role', 'button');
     imgWrap.setAttribute('tabindex', '0');
-    imgWrap.setAttribute('aria-label', `Open image ${idx + 1}: ${img.alt}`);
+    imgWrap.setAttribute('aria-label', `Open details with image ${idx + 1}: ${img.alt}`);
 
-    const isVideo = /\.(mp4|webm|ogg)$/i.test(img.src);
-    const safeSrc = encodeURI(img.src); // handles folder/file names with spaces
     let el;
-    if (isVideo) {
+    if (isVideoSrc(img.src)) {
       el = document.createElement('video');
-      el.src = safeSrc;
       el.muted = true;
       el.loop = true;
       el.autoplay = true;
       el.playsInline = true;
-      el.onerror = function () {
-        if (this.parentNode) this.parentNode.innerHTML = `<div class="gallery-img-placeholder">${escHtml(img.alt)}</div>`;
-      };
     } else {
       el = document.createElement('img');
-      el.src = safeSrc;
       el.alt = img.alt;
       el.loading = 'lazy';
-      el.onerror = function () {
-        if (this.parentNode) this.parentNode.innerHTML = `<div class="gallery-img-placeholder">${escHtml(img.alt)}</div>`;
-      };
     }
-
     imgWrap.appendChild(el);
-    imgWrap.addEventListener('click', () => openModal(project, idx));
-    imgWrap.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(project, idx); } });
+    loadWithFallback(el, img.src, () => {
+      imgWrap.innerHTML = `<div class="gallery-img-placeholder">${escHtml(img.alt)}</div>`;
+    });
+
+    imgWrap.addEventListener('click', () => {
+      if (wasDragged) return; // ignore clicks that ended a drag
+      openProjectModal(project, idx);
+    });
+    imgWrap.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openProjectModal(project, idx); }
+    });
     track.appendChild(imgWrap);
   });
 
   outer.appendChild(track);
   setupDrag(outer, track);
   setupTouchScroll(outer, track);
-
-  // Prev / Next buttons
-  const btnPrev = document.createElement('button');
-  btnPrev.className = 'gallery-btn gallery-btn-prev';
-  btnPrev.setAttribute('aria-label', 'Scroll gallery left');
-  btnPrev.innerHTML = '&#8592;';
-
-  const btnNext = document.createElement('button');
-  btnNext.className = 'gallery-btn gallery-btn-next';
-  btnNext.setAttribute('aria-label', 'Scroll gallery right');
-  btnNext.innerHTML = '&#8594;';
-
-  const imgW = () => (track.children[0] ? track.children[0].offsetWidth + 16 : 300);
-  btnPrev.addEventListener('click', () => { outer.scrollLeft -= imgW(); });
-  btnNext.addEventListener('click', () => { outer.scrollLeft += imgW(); });
-
   wrap.appendChild(outer);
-  wrap.appendChild(btnPrev);
-  wrap.appendChild(btnNext);
+
+  // Arrows only when there are 4 or more items
+  if (project.images.length >= GALLERY_ARROWS_MIN_ITEMS) {
+    const btnPrev = document.createElement('button');
+    btnPrev.className = 'gallery-btn gallery-btn-prev';
+    btnPrev.setAttribute('aria-label', 'Scroll gallery left');
+    btnPrev.innerHTML = '&#8592;';
+
+    const btnNext = document.createElement('button');
+    btnNext.className = 'gallery-btn gallery-btn-next';
+    btnNext.setAttribute('aria-label', 'Scroll gallery right');
+    btnNext.innerHTML = '&#8594;';
+
+    const imgW = () => (track.children[0] ? track.children[0].offsetWidth + 16 : 300);
+    btnPrev.addEventListener('click', () => { outer.scrollLeft -= imgW(); });
+    btnNext.addEventListener('click', () => { outer.scrollLeft += imgW(); });
+
+    wrap.appendChild(btnPrev);
+    wrap.appendChild(btnNext);
+  }
   return wrap;
 }
 
-/* Mouse‑drag scroll */
+/* Mouse-drag scroll (a real drag no longer triggers the click that opens the modal) */
+let wasDragged = false;
 function setupDrag(outer, _track) {
-  let isDown = false, startX = 0, scrollLeft = 0;
+  let isDown = false, startX = 0, scrollLeft = 0, moved = 0;
   outer.addEventListener('mousedown', e => {
     isDown = true;
+    moved = 0;
+    wasDragged = false;
     outer.style.cursor = 'grabbing';
     startX = e.pageX - outer.offsetLeft;
     scrollLeft = outer.scrollLeft;
   });
-  outer.addEventListener('mouseleave', () => { isDown = false; outer.style.cursor = 'grab'; });
-  outer.addEventListener('mouseup', () => { isDown = false; outer.style.cursor = 'grab'; });
+  const stop = () => {
+    isDown = false;
+    outer.style.cursor = 'grab';
+    if (moved > 5) { wasDragged = true; setTimeout(() => { wasDragged = false; }, 0); }
+  };
+  outer.addEventListener('mouseleave', stop);
+  outer.addEventListener('mouseup', stop);
   outer.addEventListener('mousemove', e => {
     if (!isDown) return;
     e.preventDefault();
     const x = e.pageX - outer.offsetLeft;
+    moved = Math.max(moved, Math.abs(x - startX));
     outer.scrollLeft = scrollLeft - (x - startX);
   });
 }
 
-/* Touch scroll (native, just enable smooth) */
 function setupTouchScroll(outer, _track) {
   outer.style.overflowX = 'auto';
   outer.style.scrollSnapType = 'x mandatory';
