@@ -46,7 +46,7 @@ const projects = [
     category: '3D Art / Blender',
     year: 'Oct 2026',
     shortDescription: 'A 3D modelling project creating a medieval‑inspired war horn with intricate textures and rendering.',
-    description: 'A 3D modelling project created as part of a workshop conducted at my university. The project involved designing and creating a medieval‑inspired war horn using Blender, from initial 3D modelling to final texturing and rendering. Focused on building the horn’s shape, experimenting with materials, textures, and decorative elements to give a distinctive battle‑worn appearance. The final design features intricate golden lion motifs, ornamental patterns, and a galaxy‑inspired texture.',
+    description: 'A 3D modelling project created as part of a half‑day workshop conducted at my university. The project involved designing and creating a medieval‑inspired war horn using Blender, from initial 3D modelling to final texturing and rendering. Focused on building the horn’s shape, experimenting with materials, textures, and decorative elements to give a distinctive battle‑worn appearance. The final design features intricate golden lion motifs, ornamental patterns, and a galaxy‑inspired texture.',
     technologies: ['Blender', '3D Modelling', 'Texturing', 'Material Design', 'Rendering'],
     images: [
       { src: 'public/assets/war horn/image1.jpg', alt: 'War Horn model view' },
