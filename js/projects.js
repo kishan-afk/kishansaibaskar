@@ -33,9 +33,9 @@ const projects = [
     description: 'A 3D modelling project created as part of a half‑day workshop conducted at my university. The project involved designing and creating a medieval‑inspired war horn using Blender, from initial 3D modelling to final texturing and rendering. Focused on building the horn’s shape, experimenting with materials, textures, and decorative elements to give a distinctive battle‑worn appearance. The final design features intricate golden lion motifs, ornamental patterns, and a galaxy‑inspired texture.',
     technologies: ['Blender', '3D Modelling', 'Texturing', 'Material Design', 'Rendering'],
     images: [
-      { src: 'public/assets/war horn/image1.jpg', alt: 'War Horn model view' },
-      { src: 'public/assets/war horn/image2.jpg', alt: 'War Horn texture close‑up' },
-      { src: 'public/assets/war horn/video.mp4', alt: 'War Horn presentation video' }
+      { src: 'public/assets/war-horn/image1.jpg', alt: 'War Horn model view' },
+      { src: 'public/assets/war-horn/image2.jpg', alt: 'War Horn texture close‑up' },
+      { src: 'public/assets/war-horn/video.mp4', alt: 'War Horn presentation video' }
     ]
   },
   {
@@ -53,6 +53,22 @@ const projects = [
     ]
   }
 ];
+
+
+/* ── Sort projects by date, newest first ──
+   Uses the LAST "Mon YYYY" found in the `year` text, so
+   'May 2026 - Aug 2026' counts as Aug 2026. */
+function projectSortKey(p) {
+  const months = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+  const all = [...String(p.year).matchAll(/([A-Za-z]{3})[a-z]*\.?\s+(\d{4})/g)];
+  if (!all.length) {
+    const y = String(p.year).match(/\d{4}/);
+    return y ? Number(y[0]) * 12 : 0;
+  }
+  const [, mon, yr] = all[all.length - 1];
+  return Number(yr) * 12 + Math.max(0, months.indexOf(mon.toLowerCase()));
+}
+projects.sort((a, b) => projectSortKey(b) - projectSortKey(a));
 
 /* Scroll arrows only appear when a gallery has at least this many items */
 const GALLERY_ARROWS_MIN_ITEMS = 4;
@@ -145,148 +161,144 @@ function loadWithFallback(el, raw, onFail) {
 }
 
 /* ============================================================
-   Detail modal: media on the left, full description on the right
+   Detail modal — fills the #modal markup that already exists in
+   index.html (image/video left, description right)
    ============================================================ */
 
-function injectModalStyles() {
-  if (document.getElementById('pm-styles')) return;
-  const css = `
-  .pm-overlay{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.88);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;transition:opacity .25s ease}
-  .pm-overlay.pm-open{opacity:1}
-  .pm-dialog{position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr);width:min(1280px,100%);height:min(780px,100%);background:#0f0f0f;border:1px solid rgba(255,255,255,.12);overflow:hidden;transform:translateY(16px) scale(.98);transition:transform .3s ease}
-  .pm-overlay.pm-open .pm-dialog{transform:none}
-  .pm-media{position:relative;display:flex;align-items:center;justify-content:center;background:#050505;min-height:0;min-width:0}
-  .pm-stage{width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:16px}
-  .pm-stage img,.pm-stage video{max-width:100%;max-height:100%;object-fit:contain;display:block}
-  .pm-missing{color:#777;font-family:monospace;font-size:13px;text-align:center;padding:24px}
-  .pm-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;background:rgba(15,15,15,.85);color:#fff;border:1px solid rgba(255,255,255,.2);cursor:pointer;font-size:20px;line-height:1}
-  .pm-nav:hover{border-color:var(--accent,#ff4d00);color:var(--accent,#ff4d00)}
-  .pm-prev{left:12px}.pm-next{right:12px}
-  .pm-counter{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);font-family:monospace;font-size:12px;letter-spacing:.1em;color:#aaa;background:rgba(0,0,0,.6);padding:4px 10px}
-  .pm-info{padding:36px 32px 32px;overflow-y:auto;border-left:1px solid rgba(255,255,255,.1);color:#d8d8d8}
-  .pm-meta{display:flex;gap:12px;flex-wrap:wrap;font-family:monospace;font-size:12px;letter-spacing:.08em;margin-bottom:12px}
-  .pm-cat{color:var(--accent,#ff4d00);text-transform:uppercase}
-  .pm-year{color:#777}
-  .pm-title{font-size:26px;line-height:1.2;color:#fff;margin:0 0 20px}
-  .pm-info h4{font-family:monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent,#ff4d00);margin:24px 0 8px;font-weight:400}
-  .pm-info p{font-size:15px;line-height:1.7;margin:0;color:#bdbdbd}
-  .pm-caption{font-size:13px;color:#888;margin-bottom:16px;font-style:italic}
-  .pm-tags{display:flex;flex-wrap:wrap;gap:8px}
-  .pm-tags span{border:1px solid var(--accent,#ff4d00);color:var(--accent,#ff4d00);font-family:monospace;font-size:12px;padding:4px 10px}
-  .pm-links{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
-  .pm-links a{border:1px solid rgba(255,255,255,.25);color:#fff;font-family:monospace;font-size:12px;letter-spacing:.1em;padding:8px 14px;text-decoration:none}
-  .pm-links a:hover{border-color:var(--accent,#ff4d00);color:var(--accent,#ff4d00)}
-  .pm-close{position:absolute;top:10px;right:10px;z-index:3;width:38px;height:38px;background:rgba(15,15,15,.9);color:#fff;border:1px solid rgba(255,255,255,.2);cursor:pointer;font-size:18px}
-  .pm-close:hover{border-color:var(--accent,#ff4d00);color:var(--accent,#ff4d00)}
-  .pm-info-anim{animation:pmSlide .35s ease both}
-  @keyframes pmSlide{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
-  @media (max-width:860px){
-    .pm-overlay{padding:0}
-    .pm-dialog{grid-template-columns:1fr;grid-template-rows:minmax(0,45%) minmax(0,55%);height:100%}
-    .pm-info{border-left:0;border-top:1px solid rgba(255,255,255,.1);padding:24px 20px}
-  }`;
-  const style = document.createElement('style');
-  style.id = 'pm-styles';
-  style.textContent = css;
-  document.head.appendChild(style);
+const modalState = { project: null, idx: 0, wired: false };
+
+function modalEls() {
+  const $ = id => document.getElementById(id);
+  return {
+    modal: $('modal'), img: $('modal-img'), vid: $('modal-vid'),
+    prev: $('modal-prev'), next: $('modal-next'),
+    eyebrow: $('modal-eyebrow'), title: $('modal-title'), desc: $('modal-desc'),
+    tags: $('modal-tags'), techWrap: $('modal-tech-wrap'),
+    contrib: $('modal-contrib'), contribWrap: $('modal-contrib-wrap'),
+    links: $('modal-links')
+  };
 }
 
-function openProjectModal(project, startIdx) {
-  injectModalStyles();
-  let idx = startIdx;
-  const total = project.images.length;
-  const prevFocus = document.activeElement;
+function showModalMedia() {
+  const m = modalEls();
+  const { project, idx } = modalState;
+  const item = project.images[idx];
 
-  const overlay = document.createElement('div');
-  overlay.className = 'pm-overlay';
-  overlay.setAttribute('role', 'dialog');
-  overlay.setAttribute('aria-modal', 'true');
-  overlay.setAttribute('aria-label', project.title);
+  m.vid.pause();
+  m.vid.removeAttribute('src');
+  m.vid.style.display = 'none';
+  m.img.style.display = 'none';
 
-  const links = [];
-  if (project.github) links.push(`<a href="${escHtml(project.github)}" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>`);
-  if (project.demo) links.push(`<a href="${escHtml(project.demo)}" target="_blank" rel="noopener noreferrer">DEMO ↗</a>`);
-
-  overlay.innerHTML = `
-    <div class="pm-dialog">
-      <button class="pm-close" aria-label="Close">✕</button>
-      <div class="pm-media">
-        <div class="pm-stage"></div>
-        ${total > 1 ? `<button class="pm-nav pm-prev" aria-label="Previous">&#8592;</button>
-        <button class="pm-nav pm-next" aria-label="Next">&#8594;</button>` : ''}
-        <div class="pm-counter"></div>
-      </div>
-      <div class="pm-info">
-        <div class="pm-info-anim">
-          <div class="pm-meta">
-            <span class="pm-cat">${escHtml(project.category)}</span>
-            <span class="pm-year">${escHtml(project.year)}</span>
-          </div>
-          <h3 class="pm-title">${escHtml(project.title)}</h3>
-          <div class="pm-caption"></div>
-          <h4>Overview</h4>
-          <p>${escHtml(project.description || project.shortDescription)}</p>
-          ${project.contribution ? `<h4>My contribution</h4><p>${escHtml(project.contribution)}</p>` : ''}
-          <h4>Technologies</h4>
-          <div class="pm-tags">${(project.technologies || []).map(t => `<span>${escHtml(t)}</span>`).join('')}</div>
-          ${links.length ? `<div class="pm-links">${links.join('')}</div>` : ''}
-        </div>
-      </div>
-    </div>`;
-
-  const stage = overlay.querySelector('.pm-stage');
-  const counter = overlay.querySelector('.pm-counter');
-  const caption = overlay.querySelector('.pm-caption');
-
-  function show() {
-    const item = project.images[idx];
-    stage.innerHTML = '';
-    let el;
-    if (isVideoSrc(item.src)) {
-      el = document.createElement('video');
-      el.controls = true;
-      el.autoplay = true;
-      el.loop = true;
-      el.muted = true;
-      el.playsInline = true;
-    } else {
-      el = document.createElement('img');
-      el.alt = item.alt;
-    }
-    stage.appendChild(el);
-    loadWithFallback(el, item.src, () => {
-      stage.innerHTML = `<div class="pm-missing">${escHtml(item.alt)}<br>(file not found)</div>`;
-    });
-    counter.textContent = `${idx + 1} / ${total}`;
-    caption.textContent = item.alt;
-  }
-
-  const step = d => { idx = (idx + d + total) % total; show(); };
-  const close = () => {
-    document.removeEventListener('keydown', onKey);
-    document.body.style.overflow = '';
-    overlay.classList.remove('pm-open');
-    setTimeout(() => overlay.remove(), 250);
-    if (prevFocus && prevFocus.focus) prevFocus.focus();
+  const fail = () => {
+    m.img.style.display = 'none';
+    m.vid.style.display = 'none';
+    console.warn('[projects.js] modal could not load', item.src);
   };
-  function onKey(e) {
-    if (e.key === 'Escape') close();
-    else if (e.key === 'ArrowRight' && total > 1) step(1);
-    else if (e.key === 'ArrowLeft' && total > 1) step(-1);
+
+  if (isVideoSrc(item.src)) {
+    m.vid.style.display = 'block';
+    m.vid.muted = true;
+    m.vid.autoplay = true;
+    m.vid.loop = true;
+    attachSource(m.vid, item.src, fail);
+  } else {
+    m.img.style.display = 'block';
+    m.img.alt = item.alt;
+    m.img.loading = 'eager';
+    attachSource(m.img, item.src, fail);
   }
 
-  overlay.addEventListener('click', e => { if (e.target === overlay) close(); });
-  overlay.querySelector('.pm-close').addEventListener('click', close);
-  const p = overlay.querySelector('.pm-prev'), n = overlay.querySelector('.pm-next');
-  if (p) p.addEventListener('click', () => step(-1));
-  if (n) n.addEventListener('click', () => step(1));
+  const multi = project.images.length > 1;
+  m.prev.style.display = multi ? '' : 'none';
+  m.next.style.display = multi ? '' : 'none';
+}
 
-  document.addEventListener('keydown', onKey);
+/* Like loadWithFallback, but reusable on a single long-lived element */
+function attachSource(el, raw, onFail) {
+  const list = buildCandidates(raw);
+  let i = 0;
+  el.onerror = () => {
+    i++;
+    if (i < list.length) el.src = list[i];
+    else { el.onerror = null; onFail && onFail(); }
+  };
+  el.src = list[0];
+}
+
+function stepModal(d) {
+  const n = modalState.project.images.length;
+  modalState.idx = (modalState.idx + d + n) % n;
+  showModalMedia();
+}
+
+function closeModal() {
+  const m = modalEls();
+  if (!m.modal) return;
+  m.modal.classList.remove('is-open');
+  m.modal.setAttribute('aria-hidden', 'true');
+  m.vid.pause();
+  document.body.style.overflow = '';
+}
+
+function openModal(project, idx) {
+  const m = modalEls();
+  if (!m.modal) {
+    console.error('[projects.js] #modal not found in index.html');
+    return;
+  }
+  modalState.project = project;
+  modalState.idx = idx;
+
+  // one-time wiring
+  if (!modalState.wired) {
+    m.prev.addEventListener('click', () => stepModal(-1));
+    m.next.addEventListener('click', () => stepModal(1));
+    document.getElementById('modal-close')?.addEventListener('click', closeModal);
+    document.getElementById('modal-bg')?.addEventListener('click', closeModal);
+    document.addEventListener('keydown', e => {
+      if (!m.modal.classList.contains('is-open')) return;
+      if (e.key === 'Escape') closeModal();
+      else if (e.key === 'ArrowRight') stepModal(1);
+      else if (e.key === 'ArrowLeft') stepModal(-1);
+    });
+    modalState.wired = true;
+  }
+
+  // right-hand information panel
+  m.eyebrow.textContent = `${project.category}  ·  ${project.year}`;
+  m.title.textContent = project.title;
+  m.desc.textContent = project.description || project.shortDescription || '';
+
+  m.tags.innerHTML = '';
+  (project.technologies || []).forEach(t => {
+    const tag = document.createElement('span');
+    tag.className = 'tech-tag';
+    tag.textContent = t;
+    m.tags.appendChild(tag);
+  });
+  m.techWrap.style.display = (project.technologies || []).length ? '' : 'none';
+
+  m.contrib.textContent = project.contribution || '';
+  m.contribWrap.style.display = project.contribution ? '' : 'none';
+
+  m.links.innerHTML = '';
+  [['github', 'GITHUB ↗', false], ['demo', 'DEMO ↗', true]].forEach(([key, label, primary]) => {
+    if (!project[key]) return;
+    const a = document.createElement('a');
+    a.href = project[key];
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.className = 'modal-link' + (primary ? ' primary' : '');
+    a.textContent = label;
+    m.links.appendChild(a);
+  });
+
+  showModalMedia();
+  m.modal.classList.add('is-open');
+  m.modal.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
-  document.body.appendChild(overlay);
-  show();
-  requestAnimationFrame(() => overlay.classList.add('pm-open'));
-  overlay.querySelector('.pm-close').focus();
+  const info = m.modal.querySelector('.modal-info-side');
+  if (info) info.scrollTop = 0;
 }
 
 /* ============================================================
@@ -401,10 +413,10 @@ function createGallery(project) {
 
     imgWrap.addEventListener('click', () => {
       if (wasDragged) return; // ignore clicks that ended a drag
-      openProjectModal(project, idx);
+      openModal(project, idx);
     });
     imgWrap.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openProjectModal(project, idx); }
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(project, idx); }
     });
     track.appendChild(imgWrap);
   });
