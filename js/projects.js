@@ -27,10 +27,24 @@ const projects = [
     ],
   },
   {
+    id: 'project-03',
+    title: 'University Campus – 3D Map Modelling',
+    category: '3D Art / Blender',
+    year: 'Nov 2025',
+    shortDescription: 'A detailed 3D recreation of the university campus for an international conference, enabling visitors to explore landmarks and navigate the grounds.',
+    description: 'A 3D recreation of my university campus, developed in November 2025 for an international conference to help visiting guests navigate and familiarize themselves with the premises. Using a simplified campus map as reference, I independently modeled buildings, pathways, green spaces, sports facilities, and surrounding landscapes in Blender, focusing on spatial accuracy, visual clarity, and recognizable landmarks.',
+    technologies: ['Blender', '3D Modelling', 'Environment Design', 'Architectural Visualization', 'Lighting & Rendering'],
+    images: [
+      { src: 'public/assets/university campus/image1.jpg', alt: 'Campus overview' },
+      { src: 'public/assets/university campus/image2.jpg', alt: 'Campus buildings detail' },
+      { src: 'public/assets/university campus/image3.jpg', alt: 'Campus landscape' },
+    ],
+  },
+  {
     id: 'project-02',
     title: 'War Horn – 3D Modelling & Texturing',
     category: '3D Art / Blender',
-    year: '2026',
+    year: 'Oct 2026',
     shortDescription: 'A 3D modelling project creating a medieval‑inspired war horn with intricate textures and rendering.',
     description: 'A 3D modelling project created as part of a workshop conducted at my university. The project involved designing and creating a medieval‑inspired war horn using Blender, from initial 3D modelling to final texturing and rendering. Focused on building the horn’s shape, experimenting with materials, textures, and decorative elements to give a distinctive battle‑worn appearance. The final design features intricate golden lion motifs, ornamental patterns, and a galaxy‑inspired texture.',
     technologies: ['Blender', '3D Modelling', 'Texturing', 'Material Design', 'Rendering'],
@@ -38,6 +52,20 @@ const projects = [
       { src: 'public/assets/war horn/image1.jpg', alt: 'War Horn model view' },
       { src: 'public/assets/war horn/image2.jpg', alt: 'War Horn texture close‑up' },
       { src: 'public/assets/war horn/video.mp4', alt: 'War Horn presentation video' },
+    ],
+  },
+  {
+    id: 'project-03',
+    title: 'University Campus – 3D Map Modelling',
+    category: '3D Art / Blender',
+    year: 'Nov 2025',
+    shortDescription: 'A detailed 3D recreation of the university campus for an international conference, enabling visitors to explore landmarks and navigate the grounds.',
+    description: 'A 3D recreation of my university campus, developed in November 2025 for an international conference to help visiting guests navigate and familiarize themselves with the premises. Using a simplified campus map as reference, I independently modeled buildings, pathways, green spaces, sports facilities, and surrounding landscapes in Blender, focusing on spatial accuracy, visual clarity, and recognizable landmarks.',
+    technologies: ['Blender', '3D Modelling', 'Environment Design', 'Architectural Visualization', 'Lighting & Rendering'],
+    images: [
+      { src: 'public/assets/university campus/image1.jpg', alt: 'Campus overview' },
+      { src: 'public/assets/university campus/image2.jpg', alt: 'Campus buildings detail' },
+      { src: 'public/assets/university campus/image3.jpg', alt: 'Campus landscape' },
     ],
   }
 ];
@@ -50,6 +78,20 @@ function renderProjects() {
   projects.forEach((project) => {
     const card = createCard(project);
     list.appendChild(card);
+  },
+  {
+    id: 'project-03',
+    title: 'University Campus – 3D Map Modelling',
+    category: '3D Art / Blender',
+    year: 'Nov 2025',
+    shortDescription: 'A detailed 3D recreation of the university campus for an international conference, enabling visitors to explore landmarks and navigate the grounds.',
+    description: 'A 3D recreation of my university campus, developed in November 2025 for an international conference to help visiting guests navigate and familiarize themselves with the premises. Using a simplified campus map as reference, I independently modeled buildings, pathways, green spaces, sports facilities, and surrounding landscapes in Blender, focusing on spatial accuracy, visual clarity, and recognizable landmarks.',
+    technologies: ['Blender', '3D Modelling', 'Environment Design', 'Architectural Visualization', 'Lighting & Rendering'],
+    images: [
+      { src: 'public/assets/university campus/image1.jpg', alt: 'Campus overview' },
+      { src: 'public/assets/university campus/image2.jpg', alt: 'Campus buildings detail' },
+      { src: 'public/assets/university campus/image3.jpg', alt: 'Campus landscape' },
+    ],
   });
 }
 
@@ -77,9 +119,37 @@ function createCard(project) {
   actions.className = 'project-actions';
   if (project.github) {
     actions.appendChild(makeLink(project.github, 'GITHUB ↗', false));
+  },
+  {
+    id: 'project-03',
+    title: 'University Campus – 3D Map Modelling',
+    category: '3D Art / Blender',
+    year: 'Nov 2025',
+    shortDescription: 'A detailed 3D recreation of the university campus for an international conference, enabling visitors to explore landmarks and navigate the grounds.',
+    description: 'A 3D recreation of my university campus, developed in November 2025 for an international conference to help visiting guests navigate and familiarize themselves with the premises. Using a simplified campus map as reference, I independently modeled buildings, pathways, green spaces, sports facilities, and surrounding landscapes in Blender, focusing on spatial accuracy, visual clarity, and recognizable landmarks.',
+    technologies: ['Blender', '3D Modelling', 'Environment Design', 'Architectural Visualization', 'Lighting & Rendering'],
+    images: [
+      { src: 'public/assets/university campus/image1.jpg', alt: 'Campus overview' },
+      { src: 'public/assets/university campus/image2.jpg', alt: 'Campus buildings detail' },
+      { src: 'public/assets/university campus/image3.jpg', alt: 'Campus landscape' },
+    ],
   }
   if (project.demo) {
     actions.appendChild(makeLink(project.demo, 'DEMO ↗', true));
+  },
+  {
+    id: 'project-03',
+    title: 'University Campus – 3D Map Modelling',
+    category: '3D Art / Blender',
+    year: 'Nov 2025',
+    shortDescription: 'A detailed 3D recreation of the university campus for an international conference, enabling visitors to explore landmarks and navigate the grounds.',
+    description: 'A 3D recreation of my university campus, developed in November 2025 for an international conference to help visiting guests navigate and familiarize themselves with the premises. Using a simplified campus map as reference, I independently modeled buildings, pathways, green spaces, sports facilities, and surrounding landscapes in Blender, focusing on spatial accuracy, visual clarity, and recognizable landmarks.',
+    technologies: ['Blender', '3D Modelling', 'Environment Design', 'Architectural Visualization', 'Lighting & Rendering'],
+    images: [
+      { src: 'public/assets/university campus/image1.jpg', alt: 'Campus overview' },
+      { src: 'public/assets/university campus/image2.jpg', alt: 'Campus buildings detail' },
+      { src: 'public/assets/university campus/image3.jpg', alt: 'Campus landscape' },
+    ],
   }
 
   top.appendChild(info);
@@ -101,6 +171,20 @@ function createCard(project) {
     tag.className = 'tech-tag';
     tag.textContent = t;
     foot.appendChild(tag);
+  },
+  {
+    id: 'project-03',
+    title: 'University Campus – 3D Map Modelling',
+    category: '3D Art / Blender',
+    year: 'Nov 2025',
+    shortDescription: 'A detailed 3D recreation of the university campus for an international conference, enabling visitors to explore landmarks and navigate the grounds.',
+    description: 'A 3D recreation of my university campus, developed in November 2025 for an international conference to help visiting guests navigate and familiarize themselves with the premises. Using a simplified campus map as reference, I independently modeled buildings, pathways, green spaces, sports facilities, and surrounding landscapes in Blender, focusing on spatial accuracy, visual clarity, and recognizable landmarks.',
+    technologies: ['Blender', '3D Modelling', 'Environment Design', 'Architectural Visualization', 'Lighting & Rendering'],
+    images: [
+      { src: 'public/assets/university campus/image1.jpg', alt: 'Campus overview' },
+      { src: 'public/assets/university campus/image2.jpg', alt: 'Campus buildings detail' },
+      { src: 'public/assets/university campus/image3.jpg', alt: 'Campus landscape' },
+    ],
   });
 
   article.appendChild(top);
@@ -139,23 +223,93 @@ function createGallery(project) {
       el.loop = true;
       el.autoplay = true;
       el.playsInline = true;
-    } else {
+    },
+  {
+    id: 'project-03',
+    title: 'University Campus – 3D Map Modelling',
+    category: '3D Art / Blender',
+    year: 'Nov 2025',
+    shortDescription: 'A detailed 3D recreation of the university campus for an international conference, enabling visitors to explore landmarks and navigate the grounds.',
+    description: 'A 3D recreation of my university campus, developed in November 2025 for an international conference to help visiting guests navigate and familiarize themselves with the premises. Using a simplified campus map as reference, I independently modeled buildings, pathways, green spaces, sports facilities, and surrounding landscapes in Blender, focusing on spatial accuracy, visual clarity, and recognizable landmarks.',
+    technologies: ['Blender', '3D Modelling', 'Environment Design', 'Architectural Visualization', 'Lighting & Rendering'],
+    images: [
+      { src: 'public/assets/university campus/image1.jpg', alt: 'Campus overview' },
+      { src: 'public/assets/university campus/image2.jpg', alt: 'Campus buildings detail' },
+      { src: 'public/assets/university campus/image3.jpg', alt: 'Campus landscape' },
+    ],
+  } else {
       el = document.createElement('img');
       el.src = img.src;
       el.alt = img.alt;
       el.loading = 'lazy';
       el.onerror = function () {
         this.parentNode.innerHTML = `<div class="gallery-img-placeholder">${escHtml(img.alt)}</div>`;
-      };
-    }
+      },
+  {
+    id: 'project-03',
+    title: 'University Campus – 3D Map Modelling',
+    category: '3D Art / Blender',
+    year: 'Nov 2025',
+    shortDescription: 'A detailed 3D recreation of the university campus for an international conference, enabling visitors to explore landmarks and navigate the grounds.',
+    description: 'A 3D recreation of my university campus, developed in November 2025 for an international conference to help visiting guests navigate and familiarize themselves with the premises. Using a simplified campus map as reference, I independently modeled buildings, pathways, green spaces, sports facilities, and surrounding landscapes in Blender, focusing on spatial accuracy, visual clarity, and recognizable landmarks.',
+    technologies: ['Blender', '3D Modelling', 'Environment Design', 'Architectural Visualization', 'Lighting & Rendering'],
+    images: [
+      { src: 'public/assets/university campus/image1.jpg', alt: 'Campus overview' },
+      { src: 'public/assets/university campus/image2.jpg', alt: 'Campus buildings detail' },
+      { src: 'public/assets/university campus/image3.jpg', alt: 'Campus landscape' },
+    ],
+  };
+    },
+  {
+    id: 'project-03',
+    title: 'University Campus – 3D Map Modelling',
+    category: '3D Art / Blender',
+    year: 'Nov 2025',
+    shortDescription: 'A detailed 3D recreation of the university campus for an international conference, enabling visitors to explore landmarks and navigate the grounds.',
+    description: 'A 3D recreation of my university campus, developed in November 2025 for an international conference to help visiting guests navigate and familiarize themselves with the premises. Using a simplified campus map as reference, I independently modeled buildings, pathways, green spaces, sports facilities, and surrounding landscapes in Blender, focusing on spatial accuracy, visual clarity, and recognizable landmarks.',
+    technologies: ['Blender', '3D Modelling', 'Environment Design', 'Architectural Visualization', 'Lighting & Rendering'],
+    images: [
+      { src: 'public/assets/university campus/image1.jpg', alt: 'Campus overview' },
+      { src: 'public/assets/university campus/image2.jpg', alt: 'Campus buildings detail' },
+      { src: 'public/assets/university campus/image3.jpg', alt: 'Campus landscape' },
+    ],
+  }
 
     imgWrap.appendChild(el);
     imgWrap.addEventListener('click', () => openModal(project, idx));
     imgWrap.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(project, idx); }
-    });
+    },
+  {
+    id: 'project-03',
+    title: 'University Campus – 3D Map Modelling',
+    category: '3D Art / Blender',
+    year: 'Nov 2025',
+    shortDescription: 'A detailed 3D recreation of the university campus for an international conference, enabling visitors to explore landmarks and navigate the grounds.',
+    description: 'A 3D recreation of my university campus, developed in November 2025 for an international conference to help visiting guests navigate and familiarize themselves with the premises. Using a simplified campus map as reference, I independently modeled buildings, pathways, green spaces, sports facilities, and surrounding landscapes in Blender, focusing on spatial accuracy, visual clarity, and recognizable landmarks.',
+    technologies: ['Blender', '3D Modelling', 'Environment Design', 'Architectural Visualization', 'Lighting & Rendering'],
+    images: [
+      { src: 'public/assets/university campus/image1.jpg', alt: 'Campus overview' },
+      { src: 'public/assets/university campus/image2.jpg', alt: 'Campus buildings detail' },
+      { src: 'public/assets/university campus/image3.jpg', alt: 'Campus landscape' },
+    ],
+  });
 
     track.appendChild(imgWrap);
+  },
+  {
+    id: 'project-03',
+    title: 'University Campus – 3D Map Modelling',
+    category: '3D Art / Blender',
+    year: 'Nov 2025',
+    shortDescription: 'A detailed 3D recreation of the university campus for an international conference, enabling visitors to explore landmarks and navigate the grounds.',
+    description: 'A 3D recreation of my university campus, developed in November 2025 for an international conference to help visiting guests navigate and familiarize themselves with the premises. Using a simplified campus map as reference, I independently modeled buildings, pathways, green spaces, sports facilities, and surrounding landscapes in Blender, focusing on spatial accuracy, visual clarity, and recognizable landmarks.',
+    technologies: ['Blender', '3D Modelling', 'Environment Design', 'Architectural Visualization', 'Lighting & Rendering'],
+    images: [
+      { src: 'public/assets/university campus/image1.jpg', alt: 'Campus overview' },
+      { src: 'public/assets/university campus/image2.jpg', alt: 'Campus buildings detail' },
+      { src: 'public/assets/university campus/image3.jpg', alt: 'Campus landscape' },
+    ],
   });
 
   outer.appendChild(track);
@@ -193,6 +347,20 @@ function setupDrag(outer, _track) {
     outer.style.cursor = 'grabbing';
     startX = e.pageX - outer.offsetLeft;
     scrollLeft = outer.scrollLeft;
+  },
+  {
+    id: 'project-03',
+    title: 'University Campus – 3D Map Modelling',
+    category: '3D Art / Blender',
+    year: 'Nov 2025',
+    shortDescription: 'A detailed 3D recreation of the university campus for an international conference, enabling visitors to explore landmarks and navigate the grounds.',
+    description: 'A 3D recreation of my university campus, developed in November 2025 for an international conference to help visiting guests navigate and familiarize themselves with the premises. Using a simplified campus map as reference, I independently modeled buildings, pathways, green spaces, sports facilities, and surrounding landscapes in Blender, focusing on spatial accuracy, visual clarity, and recognizable landmarks.',
+    technologies: ['Blender', '3D Modelling', 'Environment Design', 'Architectural Visualization', 'Lighting & Rendering'],
+    images: [
+      { src: 'public/assets/university campus/image1.jpg', alt: 'Campus overview' },
+      { src: 'public/assets/university campus/image2.jpg', alt: 'Campus buildings detail' },
+      { src: 'public/assets/university campus/image3.jpg', alt: 'Campus landscape' },
+    ],
   });
   outer.addEventListener('mouseleave', () => { isDown = false; outer.style.cursor = 'grab'; });
   outer.addEventListener('mouseup',    () => { isDown = false; outer.style.cursor = 'grab'; });
@@ -201,6 +369,20 @@ function setupDrag(outer, _track) {
     e.preventDefault();
     const x = e.pageX - outer.offsetLeft;
     outer.scrollLeft = scrollLeft - (x - startX);
+  },
+  {
+    id: 'project-03',
+    title: 'University Campus – 3D Map Modelling',
+    category: '3D Art / Blender',
+    year: 'Nov 2025',
+    shortDescription: 'A detailed 3D recreation of the university campus for an international conference, enabling visitors to explore landmarks and navigate the grounds.',
+    description: 'A 3D recreation of my university campus, developed in November 2025 for an international conference to help visiting guests navigate and familiarize themselves with the premises. Using a simplified campus map as reference, I independently modeled buildings, pathways, green spaces, sports facilities, and surrounding landscapes in Blender, focusing on spatial accuracy, visual clarity, and recognizable landmarks.',
+    technologies: ['Blender', '3D Modelling', 'Environment Design', 'Architectural Visualization', 'Lighting & Rendering'],
+    images: [
+      { src: 'public/assets/university campus/image1.jpg', alt: 'Campus overview' },
+      { src: 'public/assets/university campus/image2.jpg', alt: 'Campus buildings detail' },
+      { src: 'public/assets/university campus/image3.jpg', alt: 'Campus landscape' },
+    ],
   });
 }
 
@@ -213,7 +395,35 @@ function setupTouchScroll(outer, _track) {
   if (outer.firstChild && outer.firstChild.children) {
     Array.from(outer.firstChild.children).forEach((c) => {
       c.style.scrollSnapAlign = 'start';
-    });
+    },
+  {
+    id: 'project-03',
+    title: 'University Campus – 3D Map Modelling',
+    category: '3D Art / Blender',
+    year: 'Nov 2025',
+    shortDescription: 'A detailed 3D recreation of the university campus for an international conference, enabling visitors to explore landmarks and navigate the grounds.',
+    description: 'A 3D recreation of my university campus, developed in November 2025 for an international conference to help visiting guests navigate and familiarize themselves with the premises. Using a simplified campus map as reference, I independently modeled buildings, pathways, green spaces, sports facilities, and surrounding landscapes in Blender, focusing on spatial accuracy, visual clarity, and recognizable landmarks.',
+    technologies: ['Blender', '3D Modelling', 'Environment Design', 'Architectural Visualization', 'Lighting & Rendering'],
+    images: [
+      { src: 'public/assets/university campus/image1.jpg', alt: 'Campus overview' },
+      { src: 'public/assets/university campus/image2.jpg', alt: 'Campus buildings detail' },
+      { src: 'public/assets/university campus/image3.jpg', alt: 'Campus landscape' },
+    ],
+  });
+  },
+  {
+    id: 'project-03',
+    title: 'University Campus – 3D Map Modelling',
+    category: '3D Art / Blender',
+    year: 'Nov 2025',
+    shortDescription: 'A detailed 3D recreation of the university campus for an international conference, enabling visitors to explore landmarks and navigate the grounds.',
+    description: 'A 3D recreation of my university campus, developed in November 2025 for an international conference to help visiting guests navigate and familiarize themselves with the premises. Using a simplified campus map as reference, I independently modeled buildings, pathways, green spaces, sports facilities, and surrounding landscapes in Blender, focusing on spatial accuracy, visual clarity, and recognizable landmarks.',
+    technologies: ['Blender', '3D Modelling', 'Environment Design', 'Architectural Visualization', 'Lighting & Rendering'],
+    images: [
+      { src: 'public/assets/university campus/image1.jpg', alt: 'Campus overview' },
+      { src: 'public/assets/university campus/image2.jpg', alt: 'Campus buildings detail' },
+      { src: 'public/assets/university campus/image3.jpg', alt: 'Campus landscape' },
+    ],
   }
 }
 
@@ -236,19 +446,89 @@ function updateModalMedia(project, imageIdx) {
     if (vid) {
       vid.style.display = 'block';
       vid.src = chosen.src;
-    }
+    },
+  {
+    id: 'project-03',
+    title: 'University Campus – 3D Map Modelling',
+    category: '3D Art / Blender',
+    year: 'Nov 2025',
+    shortDescription: 'A detailed 3D recreation of the university campus for an international conference, enabling visitors to explore landmarks and navigate the grounds.',
+    description: 'A 3D recreation of my university campus, developed in November 2025 for an international conference to help visiting guests navigate and familiarize themselves with the premises. Using a simplified campus map as reference, I independently modeled buildings, pathways, green spaces, sports facilities, and surrounding landscapes in Blender, focusing on spatial accuracy, visual clarity, and recognizable landmarks.',
+    technologies: ['Blender', '3D Modelling', 'Environment Design', 'Architectural Visualization', 'Lighting & Rendering'],
+    images: [
+      { src: 'public/assets/university campus/image1.jpg', alt: 'Campus overview' },
+      { src: 'public/assets/university campus/image2.jpg', alt: 'Campus buildings detail' },
+      { src: 'public/assets/university campus/image3.jpg', alt: 'Campus landscape' },
+    ],
+  }
+  },
+  {
+    id: 'project-03',
+    title: 'University Campus – 3D Map Modelling',
+    category: '3D Art / Blender',
+    year: 'Nov 2025',
+    shortDescription: 'A detailed 3D recreation of the university campus for an international conference, enabling visitors to explore landmarks and navigate the grounds.',
+    description: 'A 3D recreation of my university campus, developed in November 2025 for an international conference to help visiting guests navigate and familiarize themselves with the premises. Using a simplified campus map as reference, I independently modeled buildings, pathways, green spaces, sports facilities, and surrounding landscapes in Blender, focusing on spatial accuracy, visual clarity, and recognizable landmarks.',
+    technologies: ['Blender', '3D Modelling', 'Environment Design', 'Architectural Visualization', 'Lighting & Rendering'],
+    images: [
+      { src: 'public/assets/university campus/image1.jpg', alt: 'Campus overview' },
+      { src: 'public/assets/university campus/image2.jpg', alt: 'Campus buildings detail' },
+      { src: 'public/assets/university campus/image3.jpg', alt: 'Campus landscape' },
+    ],
   } else {
     if (vid) {
       vid.style.display = 'none';
       vid.src = '';
       vid.pause();
-    }
+    },
+  {
+    id: 'project-03',
+    title: 'University Campus – 3D Map Modelling',
+    category: '3D Art / Blender',
+    year: 'Nov 2025',
+    shortDescription: 'A detailed 3D recreation of the university campus for an international conference, enabling visitors to explore landmarks and navigate the grounds.',
+    description: 'A 3D recreation of my university campus, developed in November 2025 for an international conference to help visiting guests navigate and familiarize themselves with the premises. Using a simplified campus map as reference, I independently modeled buildings, pathways, green spaces, sports facilities, and surrounding landscapes in Blender, focusing on spatial accuracy, visual clarity, and recognizable landmarks.',
+    technologies: ['Blender', '3D Modelling', 'Environment Design', 'Architectural Visualization', 'Lighting & Rendering'],
+    images: [
+      { src: 'public/assets/university campus/image1.jpg', alt: 'Campus overview' },
+      { src: 'public/assets/university campus/image2.jpg', alt: 'Campus buildings detail' },
+      { src: 'public/assets/university campus/image3.jpg', alt: 'Campus landscape' },
+    ],
+  }
     if (img) {
       img.style.display = 'block';
       img.src = chosen.src;
       img.alt = chosen.alt;
       img.onerror = function () { this.style.display = 'none'; };
-    }
+    },
+  {
+    id: 'project-03',
+    title: 'University Campus – 3D Map Modelling',
+    category: '3D Art / Blender',
+    year: 'Nov 2025',
+    shortDescription: 'A detailed 3D recreation of the university campus for an international conference, enabling visitors to explore landmarks and navigate the grounds.',
+    description: 'A 3D recreation of my university campus, developed in November 2025 for an international conference to help visiting guests navigate and familiarize themselves with the premises. Using a simplified campus map as reference, I independently modeled buildings, pathways, green spaces, sports facilities, and surrounding landscapes in Blender, focusing on spatial accuracy, visual clarity, and recognizable landmarks.',
+    technologies: ['Blender', '3D Modelling', 'Environment Design', 'Architectural Visualization', 'Lighting & Rendering'],
+    images: [
+      { src: 'public/assets/university campus/image1.jpg', alt: 'Campus overview' },
+      { src: 'public/assets/university campus/image2.jpg', alt: 'Campus buildings detail' },
+      { src: 'public/assets/university campus/image3.jpg', alt: 'Campus landscape' },
+    ],
+  }
+  },
+  {
+    id: 'project-03',
+    title: 'University Campus – 3D Map Modelling',
+    category: '3D Art / Blender',
+    year: 'Nov 2025',
+    shortDescription: 'A detailed 3D recreation of the university campus for an international conference, enabling visitors to explore landmarks and navigate the grounds.',
+    description: 'A 3D recreation of my university campus, developed in November 2025 for an international conference to help visiting guests navigate and familiarize themselves with the premises. Using a simplified campus map as reference, I independently modeled buildings, pathways, green spaces, sports facilities, and surrounding landscapes in Blender, focusing on spatial accuracy, visual clarity, and recognizable landmarks.',
+    technologies: ['Blender', '3D Modelling', 'Environment Design', 'Architectural Visualization', 'Lighting & Rendering'],
+    images: [
+      { src: 'public/assets/university campus/image1.jpg', alt: 'Campus overview' },
+      { src: 'public/assets/university campus/image2.jpg', alt: 'Campus buildings detail' },
+      { src: 'public/assets/university campus/image3.jpg', alt: 'Campus landscape' },
+    ],
   }
 
   const prevBtn = document.getElementById('modal-prev');
@@ -278,6 +558,20 @@ function openModal(project, imageIdx) {
     tag.className = 'tech-tag';
     tag.textContent = t;
     tags.appendChild(tag);
+  },
+  {
+    id: 'project-03',
+    title: 'University Campus – 3D Map Modelling',
+    category: '3D Art / Blender',
+    year: 'Nov 2025',
+    shortDescription: 'A detailed 3D recreation of the university campus for an international conference, enabling visitors to explore landmarks and navigate the grounds.',
+    description: 'A 3D recreation of my university campus, developed in November 2025 for an international conference to help visiting guests navigate and familiarize themselves with the premises. Using a simplified campus map as reference, I independently modeled buildings, pathways, green spaces, sports facilities, and surrounding landscapes in Blender, focusing on spatial accuracy, visual clarity, and recognizable landmarks.',
+    technologies: ['Blender', '3D Modelling', 'Environment Design', 'Architectural Visualization', 'Lighting & Rendering'],
+    images: [
+      { src: 'public/assets/university campus/image1.jpg', alt: 'Campus overview' },
+      { src: 'public/assets/university campus/image2.jpg', alt: 'Campus buildings detail' },
+      { src: 'public/assets/university campus/image3.jpg', alt: 'Campus landscape' },
+    ],
   });
 
   contrib.textContent = project.contribution;
@@ -309,6 +603,20 @@ document.getElementById('modal-bg')?.addEventListener('click', closeModal);
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && document.getElementById('modal')?.classList.contains('is-open')) {
     closeModal();
+  },
+  {
+    id: 'project-03',
+    title: 'University Campus – 3D Map Modelling',
+    category: '3D Art / Blender',
+    year: 'Nov 2025',
+    shortDescription: 'A detailed 3D recreation of the university campus for an international conference, enabling visitors to explore landmarks and navigate the grounds.',
+    description: 'A 3D recreation of my university campus, developed in November 2025 for an international conference to help visiting guests navigate and familiarize themselves with the premises. Using a simplified campus map as reference, I independently modeled buildings, pathways, green spaces, sports facilities, and surrounding landscapes in Blender, focusing on spatial accuracy, visual clarity, and recognizable landmarks.',
+    technologies: ['Blender', '3D Modelling', 'Environment Design', 'Architectural Visualization', 'Lighting & Rendering'],
+    images: [
+      { src: 'public/assets/university campus/image1.jpg', alt: 'Campus overview' },
+      { src: 'public/assets/university campus/image2.jpg', alt: 'Campus buildings detail' },
+      { src: 'public/assets/university campus/image3.jpg', alt: 'Campus landscape' },
+    ],
   }
 });
 
@@ -318,6 +626,20 @@ document.getElementById('modal-prev')?.addEventListener('click', (e) => {
   e.stopPropagation();
   if (currentProject && currentImageIdx > 0) {
     updateModalMedia(currentProject, currentImageIdx - 1);
+  },
+  {
+    id: 'project-03',
+    title: 'University Campus – 3D Map Modelling',
+    category: '3D Art / Blender',
+    year: 'Nov 2025',
+    shortDescription: 'A detailed 3D recreation of the university campus for an international conference, enabling visitors to explore landmarks and navigate the grounds.',
+    description: 'A 3D recreation of my university campus, developed in November 2025 for an international conference to help visiting guests navigate and familiarize themselves with the premises. Using a simplified campus map as reference, I independently modeled buildings, pathways, green spaces, sports facilities, and surrounding landscapes in Blender, focusing on spatial accuracy, visual clarity, and recognizable landmarks.',
+    technologies: ['Blender', '3D Modelling', 'Environment Design', 'Architectural Visualization', 'Lighting & Rendering'],
+    images: [
+      { src: 'public/assets/university campus/image1.jpg', alt: 'Campus overview' },
+      { src: 'public/assets/university campus/image2.jpg', alt: 'Campus buildings detail' },
+      { src: 'public/assets/university campus/image3.jpg', alt: 'Campus landscape' },
+    ],
   }
 });
 
@@ -325,6 +647,20 @@ document.getElementById('modal-next')?.addEventListener('click', (e) => {
   e.stopPropagation();
   if (currentProject && currentImageIdx < currentProject.images.length - 1) {
     updateModalMedia(currentProject, currentImageIdx + 1);
+  },
+  {
+    id: 'project-03',
+    title: 'University Campus – 3D Map Modelling',
+    category: '3D Art / Blender',
+    year: 'Nov 2025',
+    shortDescription: 'A detailed 3D recreation of the university campus for an international conference, enabling visitors to explore landmarks and navigate the grounds.',
+    description: 'A 3D recreation of my university campus, developed in November 2025 for an international conference to help visiting guests navigate and familiarize themselves with the premises. Using a simplified campus map as reference, I independently modeled buildings, pathways, green spaces, sports facilities, and surrounding landscapes in Blender, focusing on spatial accuracy, visual clarity, and recognizable landmarks.',
+    technologies: ['Blender', '3D Modelling', 'Environment Design', 'Architectural Visualization', 'Lighting & Rendering'],
+    images: [
+      { src: 'public/assets/university campus/image1.jpg', alt: 'Campus overview' },
+      { src: 'public/assets/university campus/image2.jpg', alt: 'Campus buildings detail' },
+      { src: 'public/assets/university campus/image3.jpg', alt: 'Campus landscape' },
+    ],
   }
 });
 
