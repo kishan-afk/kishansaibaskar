@@ -51,6 +51,18 @@ const projects = [
       { src: 'public/assets/university campus/image2.jpg', alt: 'Campus buildings detail' },
       { src: 'public/assets/university campus/image3.jpg', alt: 'Campus landscape' }
     ]
+  },
+    {
+    id: 'project-04',
+    title: 'Fallen Grace – Animated Short Film',
+    category: '3D Art / Blender, Animated short film, student project',
+    year: 'Sept 2024 - Nov 2024',
+    shortDescription: 'A detailed 3D recreation of the university campus for an international conference, enabling visitors to explore landmarks and navigate the grounds.',
+    description: 'Fallen Grace is a fully animated short film created in collaboration with Manas between September and November 2024. This was my first major animation project, where we explored the complete process of bringing a story to life through 3D animation. My contributions included developing the main storyline and script, character modelling, animation, and environment setup using Blender. I used Mixamo to source character animations, combining and stitching multiple animation sequences in Blender to create continuous character performances and bring the story together into a complete film. Throughout the project, I gained hands-on experience in character animation, scene composition, environment creation, lighting techniques, and 3D filmmaking. It was an important learning experience that strengthened my understanding of the animation production pipeline, from storytelling and scene setup to the final film.',
+    tools: ['Blender','Mixamo', 'Premiere Pro'],
+    images: [
+      { src: 'public/assets/Fallen Grace/fallen grace.mp4', alt: 'Project video' }
+    ]
   }
 ];
 
