@@ -8,6 +8,21 @@
 
 const projects = [
   {
+    id: 'project-02',
+    title: 'War Horn – 3D Modelling & Texturing',
+    category: '3D Art / Blender',
+    year: 'Oct 2026',
+    shortDescription: 'A 3D modelling project creating a medieval‑inspired war horn with intricate textures and rendering.',
+    description: 'A 3D modelling project created as part of a half‑day workshop conducted at my university. The project involved designing and creating a medieval‑inspired war horn using Blender, from initial 3D modelling to final texturing and rendering. Focused on building the horn’s shape, experimenting with materials, textures, and decorative elements to give a distinctive battle‑worn appearance. The final design features intricate golden lion motifs, ornamental patterns, and a galaxy‑inspired texture.',
+    technologies: ['Blender', '3D Modelling', 'Texturing', 'Material Design', 'Rendering'],
+    contribution: 'Designed and modeled the war horn, created textures and rendered the final presentation as part of a half‑day workshop.',
+    images: [
+      { src: 'public/assets/war-horn/image1.jpg', alt: 'War Horn model view' },
+      { src: 'public/assets/war-horn/image2.jpg', alt: 'War Horn texture close‑up' },
+      { src: 'public/assets/war-horn/video.mp4', alt: 'War Horn presentation video' }
+    ]
+  },
+  {
     id: 'project-01',
     title: 'MR Environment for Olfactive and Thermal Device',
     category: 'Mixed Reality development',
@@ -52,16 +67,17 @@ const projects = [
       { src: 'public/assets/university campus/image3.jpg', alt: 'Campus landscape' }
     ]
   },
-    {
+  {
     id: 'project-04',
     title: 'Fallen Grace – Animated Short Film',
     category: '3D Art / Blender, Animated short film, student project',
     year: 'Sept 2024 - Nov 2024',
     shortDescription: 'A detailed 3D recreation of the university campus for an international conference, enabling visitors to explore landmarks and navigate the grounds.',
     description: 'Fallen Grace is a fully animated short film created in collaboration with Manas between September and November 2024. This was my first major animation project, where we explored the complete process of bringing a story to life through 3D animation. My contributions included developing the main storyline and script, character modelling, animation, and environment setup using Blender. I used Mixamo to source character animations, combining and stitching multiple animation sequences in Blender to create continuous character performances and bring the story together into a complete film. Throughout the project, I gained hands-on experience in character animation, scene composition, environment creation, lighting techniques, and 3D filmmaking. It was an important learning experience that strengthened my understanding of the animation production pipeline, from storytelling and scene setup to the final film.',
-    tools: ['Blender','Mixamo', 'Premiere Pro'],
+    tools: ['Blender', 'Mixamo', 'Premiere Pro'],
+    contribution: 'Story Development, Scriptwriting, Character Modelling, 3D Animation, Environment Setup, Scene Composition, Lighting.',
     images: [
-      { src: 'public/assets/Fallen Grace/fallen grace.mp4', alt: 'Project video' }
+      { src: 'public/assets/Fallen Grace.mp4', alt: 'fallen grace' }
     ]
   }
 ];
@@ -71,7 +87,7 @@ const projects = [
    Uses the LAST "Mon YYYY" found in the `year` text, so
    'May 2026 - Aug 2026' counts as Aug 2026. */
 function projectSortKey(p) {
-  const months = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+  const months = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
   const all = [...String(p.year).matchAll(/([A-Za-z]{3})[a-z]*\.?\s+(\d{4})/g)];
   if (!all.length) {
     const y = String(p.year).match(/\d{4}/);
