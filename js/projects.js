@@ -7,21 +7,7 @@
     ============================================================ */
 
 const projects = [
-  {
-    id: 'project-02',
-    title: 'War Horn – 3D Modelling & Texturing',
-    category: '3D Art / Blender',
-    year: 'Oct 2026',
-    shortDescription: 'A 3D modelling project creating a medieval‑inspired war horn with intricate textures and rendering.',
-    description: 'A 3D modelling project created as part of a half‑day workshop conducted at my university. The project involved designing and creating a medieval‑inspired war horn using Blender, from initial 3D modelling to final texturing and rendering. Focused on building the horn’s shape, experimenting with materials, textures, and decorative elements to give a distinctive battle‑worn appearance. The final design features intricate golden lion motifs, ornamental patterns, and a galaxy‑inspired texture.',
-    technologies: ['Blender', '3D Modelling', 'Texturing', 'Material Design', 'Rendering'],
-    contribution: 'Designed and modeled the war horn, created textures and rendered the final presentation as part of a half‑day workshop.',
-    images: [
-      { src: 'public/assets/war-horn/image1.jpg', alt: 'War Horn model view' },
-      { src: 'public/assets/war-horn/image2.jpg', alt: 'War Horn texture close‑up' },
-      { src: 'public/assets/war-horn/video.mp4', alt: 'War Horn presentation video' }
-    ]
-  },
+
   {
     id: 'project-01',
     title: 'MR Environment for Olfactive and Thermal Device',
