@@ -13,7 +13,6 @@ const projects = [
     title: 'MR Environment for Olfactive and Thermal Device',
     category: 'Mixed Reality development',
     year: 'May 2026 - Aug 2026',
-    // github: 'https://github.com/kishan-afk/...',
     shortDescription: 'A Mixed Reality experience for Meta Quest 3 that bridges virtual object interaction with real-world olfactory and thermal feedback.',
     description: 'A Mixed Reality experience developed in Unity 6 for Meta Quest 3, designed as the interactive environment for an olfactive and thermal feedback device. The application allows users to interact naturally with virtual objects through hand tracking and poke interactions, with the environment designed to trigger corresponding physical sensations such as smells and temperature changes. The project features a dynamic object selection and spawning system, world-space UI, distance-based interaction, adaptive UI positioning, multilingual support using Unity Localization, and XR interaction systems built with the Meta XR SDK and OpenXR. The software architecture was designed to communicate with external sensory hardware, creating a bridge between virtual sensory feedback and the real world.',
     technologies: ['Unity', 'C#', 'Meta Building Blocks', 'Quest 3'],
