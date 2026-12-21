@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,26 +8,27 @@
   <link rel="icon" type="image/png" href="public/about/me.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;700;800&display=swap"
+    rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css?v=1.2" />
   <link rel="stylesheet" href="css/responsive.css?v=1.2" />
   <meta property="og:image" content="https://bolt.new/static/og_default.png">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
 </head>
+
 <body>
 
   <!-- Background layers -->
-  <div class="bg-grid"        aria-hidden="true"></div>
-  <div class="bg-scanlines"   aria-hidden="true"></div>
-  <div class="bg-noise"       aria-hidden="true"></div>
-  <div class="bg-vignette"    aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-scanlines" aria-hidden="true"></div>
+  <div class="bg-noise" aria-hidden="true"></div>
+  <div class="bg-vignette" aria-hidden="true"></div>
 
   <!-- ─── MENU TOGGLE ─── -->
-  <button class="menu-toggle" id="menu-toggle"
-          aria-label="Open navigation menu"
-          aria-expanded="false"
-          aria-controls="nav-overlay">
+  <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation menu" aria-expanded="false"
+    aria-controls="nav-overlay">
     <span class="menu-icon" aria-hidden="true">
       <span></span><span></span><span></span>
     </span>
@@ -34,8 +36,7 @@
   </button>
 
   <!-- ─── NAV OVERLAY ─── -->
-  <nav class="nav-overlay" id="nav-overlay" role="navigation"
-       aria-label="Main navigation" aria-hidden="true">
+  <nav class="nav-overlay" id="nav-overlay" role="navigation" aria-label="Main navigation" aria-hidden="true">
     <div class="nav-inner">
       <div class="nav-header">
         <span class="mono dim">// NAVIGATION</span>
@@ -45,26 +46,26 @@
       </div>
 
       <ul class="nav-links" role="list">
-        <li><a href="#home"     class="nav-link" data-section="home">
-          <span class="nav-num mono">01</span>
-          <span class="nav-text">HOME</span>
-          <span class="nav-arr" aria-hidden="true">→</span>
-        </a></li>
-        <li><a href="#about"    class="nav-link" data-section="about">
-          <span class="nav-num mono">02</span>
-          <span class="nav-text">ABOUT</span>
-          <span class="nav-arr" aria-hidden="true">→</span>
-        </a></li>
+        <li><a href="#home" class="nav-link" data-section="home">
+            <span class="nav-num mono">01</span>
+            <span class="nav-text">HOME</span>
+            <span class="nav-arr" aria-hidden="true">→</span>
+          </a></li>
+        <li><a href="#about" class="nav-link" data-section="about">
+            <span class="nav-num mono">02</span>
+            <span class="nav-text">ABOUT</span>
+            <span class="nav-arr" aria-hidden="true">→</span>
+          </a></li>
         <li><a href="#projects" class="nav-link" data-section="projects">
-          <span class="nav-num mono">03</span>
-          <span class="nav-text">PROJECTS</span>
-          <span class="nav-arr" aria-hidden="true">→</span>
-        </a></li>
-        <li><a href="#contact"  class="nav-link" data-section="contact">
-          <span class="nav-num mono">04</span>
-          <span class="nav-text">CONTACT</span>
-          <span class="nav-arr" aria-hidden="true">→</span>
-        </a></li>
+            <span class="nav-num mono">03</span>
+            <span class="nav-text">PROJECTS</span>
+            <span class="nav-arr" aria-hidden="true">→</span>
+          </a></li>
+        <li><a href="#contact" class="nav-link" data-section="contact">
+            <span class="nav-num mono">04</span>
+            <span class="nav-text">CONTACT</span>
+            <span class="nav-arr" aria-hidden="true">→</span>
+          </a></li>
       </ul>
 
       <div class="nav-footer">
@@ -100,8 +101,10 @@
       <!-- Ticker tape -->
       <div class="ticker" aria-hidden="true">
         <div class="ticker-inner">
-          COMPUTATION · MEDIA · GAME DEVELOPMENT · MIXED REALITY · VR · COMPUTER GRAPHICS · 3D · ANIMATION · VFX · INTERACTIVE MEDIA · GENERATIVE ART · SHADERS · REAL-TIME RENDERING ·&nbsp;
-          COMPUTATION · MEDIA · GAME DEVELOPMENT · MIXED REALITY · VR · COMPUTER GRAPHICS · 3D · ANIMATION · VFX · INTERACTIVE MEDIA · GENERATIVE ART · SHADERS · REAL-TIME RENDERING ·&nbsp;
+          COMPUTATION · MEDIA · GAME DEVELOPMENT · MIXED REALITY · VR · COMPUTER GRAPHICS · 3D · ANIMATION · VFX ·
+          INTERACTIVE MEDIA · GENERATIVE ART · SHADERS · REAL-TIME RENDERING ·&nbsp;
+          COMPUTATION · MEDIA · GAME DEVELOPMENT · MIXED REALITY · VR · COMPUTER GRAPHICS · 3D · ANIMATION · VFX ·
+          INTERACTIVE MEDIA · GENERATIVE ART · SHADERS · REAL-TIME RENDERING ·&nbsp;
         </div>
       </div>
 
@@ -159,10 +162,14 @@
             <div class="bio-text-side">
               <div class="panel-label mono">// WHO I AM</div>
               <p class="body-text">
-                I’m a creative game developer and 3D artist passionate about game development, computer graphics, storytelling, and emerging technologies. I enjoy turning ideas into interactive experiences and exploring how visuals, technology, and narrative can come together to create something meaningful.
+                I’m a creative game developer and 3D artist passionate about game development, computer graphics,
+                storytelling, and emerging technologies. I enjoy turning ideas into interactive experiences and
+                exploring how visuals, technology, and narrative can come together to create something meaningful.
               </p>
               <p class="body-text">
-                I’m also deeply fascinated by space and space exploration, which inspires my curiosity for science, simulation, and the possibilities of technology. I’m always learning, experimenting, and looking for new ways to turn imagination into something people can experience.
+                I’m also deeply fascinated by space and space exploration, which inspires my curiosity for science,
+                simulation, and the possibilities of technology. I’m always learning, experimenting, and looking for new
+                ways to turn imagination into something people can experience.
               </p>
               <div class="status-badge mono">
                 AVAILABILITY:&nbsp;<span class="accent">OPEN TO OPPORTUNITIES</span>
@@ -170,11 +177,8 @@
             </div>
             <div class="bio-photo-side">
               <div class="bio-photo-frame">
-                <img class="bio-photo"
-                     src="public/about/me with headphones.png"
-                     alt="Kishan Sai Baskar — portrait"
-                     loading="lazy"
-                     onerror="this.style.display='none'" />
+                <img class="bio-photo" src="public/about/me with headphones.png" alt="Kishan Sai Baskar — portrait"
+                  loading="lazy" onerror="this.style.display='none'" />
                 <div class="bio-photo-placeholder">YOUR PHOTO HERE</div>
               </div>
               <div class="bio-photo-caption mono">// SUBJECT_ID: KSB-001</div>
@@ -229,6 +233,7 @@
                 <span class="stag">Premiere Pro</span>
                 <span class="stag">Photoshop</span>
                 <span class="stag">Affinity</span>
+                <span class="stag">Canva</span>
               </div>
             </div>
             <div class="skill-cat">
@@ -251,7 +256,8 @@
               <div class="tl-year mono">Mar 2025 - May 2025</div>
               <div class="tl-role">VFX Supervisor</div>
               <div class="tl-org mono">Mahindra University Student Short Film</div>
-              <p class="tl-desc">Worked as a vfx supervisor on a student short film by taking care of visual effects and designed the title animation.</p>
+              <p class="tl-desc">Worked as a vfx supervisor on a student short film by taking care of visual effects and
+                designed the title animation.</p>
             </div>
             <div class="timeline-item">
               <div class="tl-year mono">Nov 2025</div>
@@ -263,7 +269,9 @@
               <div class="tl-year mono">May 2026 - Aug 2026</div>
               <div class="tl-role">Mixed Reality Intern</div>
               <div class="tl-org mono">LIRIS Laboratory, Centrale Lyon Enise, France</div>
-              <p class="tl-desc">Developed a Mixed Reality environment with interactive elements and responsive UI for LIRIS Research Lab, France, featuring English and French localization, using meta building block and unity.</p>
+              <p class="tl-desc">Developed a Mixed Reality environment with interactive elements and responsive UI for
+                LIRIS Research Lab, France, featuring English and French localization, using meta building block and
+                unity.</p>
             </div>
           </div>
         </div>
@@ -319,58 +327,47 @@
         </div>
 
         <nav class="contact-links" aria-label="Social and contact links">
-          <a href="mailto:your@email.com"
-             class="contact-link"
-             aria-label="Send email">
+          <a href="mailto:your@email.com" class="contact-link" aria-label="Send email">
             <span class="cl-label mono">EMAIL</span>
             <span class="cl-value">kishansai1808@email.com</span>
             <span class="cl-arrow" aria-hidden="true">↗</span>
           </a>
           <!-- GitHub -->
-<a href="https://github.com/kishan-afk"
-   class="contact-link"
-   target="_blank"
-   rel="noopener noreferrer">
-  <span class="cl-label mono">GITHUB</span>
-  <span class="cl-value">@kishan-afk</span>
-  <span class="cl-arrow" aria-hidden="true">↗</span>
-</a>
+          <a href="https://github.com/kishan-afk" class="contact-link" target="_blank" rel="noopener noreferrer">
+            <span class="cl-label mono">GITHUB</span>
+            <span class="cl-value">@kishan-afk</span>
+            <span class="cl-arrow" aria-hidden="true">↗</span>
+          </a>
 
-<!-- LinkedIn -->
-<a href="https://www.linkedin.com/in/kishan-p-3693312b2/"
-   class="contact-link"
-   target="_blank"
-   rel="noopener noreferrer">
-  <span class="cl-label mono">LINKEDIN</span>
-  <span class="cl-value">@kishan-p</span>
-  <span class="cl-arrow" aria-hidden="true">↗</span>
-</a>
+          <!-- LinkedIn -->
+          <a href="https://www.linkedin.com/in/kishan-p-3693312b2/" class="contact-link" target="_blank"
+            rel="noopener noreferrer">
+            <span class="cl-label mono">LINKEDIN</span>
+            <span class="cl-value">@kishan-p</span>
+            <span class="cl-arrow" aria-hidden="true">↗</span>
+          </a>
 
-<!-- Instagram -->
-<a href="https://www.instagram.com/kishansaibaskar/"
-   class="contact-link"
-   target="_blank"
-   rel="noopener noreferrer">
-  <span class="cl-label mono">INSTAGRAM</span>
-  <span class="cl-value">@kishansaibaskar</span>
-  <span class="cl-arrow" aria-hidden="true">↗</span>
-</a>
-<!-- Contact -->
-<a href="tel:+91XXXXXXXXXX"
-   class="contact-link">
-  <span class="cl-label mono">CONTACT</span>
-  <span class="cl-value">+91 7305971808</span>
-  <span class="cl-arrow" aria-hidden="true">↗</span>
-</a>
+          <!-- Instagram -->
+          <a href="https://www.instagram.com/kishansaibaskar/" class="contact-link" target="_blank"
+            rel="noopener noreferrer">
+            <span class="cl-label mono">INSTAGRAM</span>
+            <span class="cl-value">@kishansaibaskar</span>
+            <span class="cl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <!-- Contact -->
+          <a href="tel:+91XXXXXXXXXX" class="contact-link">
+            <span class="cl-label mono">CONTACT</span>
+            <span class="cl-value">+91 7305971808</span>
+            <span class="cl-arrow" aria-hidden="true">↗</span>
+          </a>
         </nav>
 
-        
+
 
   </main>
 
   <!-- ─── LIGHTBOX MODAL ─── -->
-  <div class="modal" id="modal" role="dialog" aria-modal="true"
-       aria-label="Project details" aria-hidden="true">
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Project details" aria-hidden="true">
     <div class="modal-bg" id="modal-bg"></div>
     <div class="modal-box">
       <button class="modal-close" id="modal-close" aria-label="Close modal">
@@ -380,7 +377,8 @@
         <div class="modal-img-side" style="position: relative;">
           <button class="modal-nav-btn prev-btn" id="modal-prev" aria-label="Previous media">&#8592;</button>
           <img class="modal-img" id="modal-img" src="" alt="" loading="lazy" />
-          <video class="modal-img" id="modal-vid" controls style="display:none; width: 100%; height: 100%; object-fit: contain;"></video>
+          <video class="modal-img" id="modal-vid" controls
+            style="display:none; width: 100%; height: 100%; object-fit: contain;"></video>
           <button class="modal-nav-btn next-btn" id="modal-next" aria-label="Next media">&#8594;</button>
         </div>
         <div class="modal-info-side">
@@ -404,4 +402,5 @@
   <script src="js/projects.js?v=1.2"></script>
   <script src="js/main.js?v=1.2"></script>
 </body>
+
 </html>
