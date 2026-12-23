@@ -36,14 +36,28 @@
     align-self: flex-start;
   }
 
+  .modal-box {
+    width: 100%;
+    height: auto;
+    max-height: 90svh;
+    overflow-y: auto;
+  }
   .modal-layout {
     grid-template-columns: 1fr;
+    height: auto;
   }
   .modal-img-side {
     border-right: none;
     border-bottom: 1px solid var(--border);
+    height: auto;
     min-height: 240px;
-    max-height: 340px;
+    max-height: 380px;
+    padding: 0;
+  }
+  .modal-info-side {
+    height: auto;
+    overflow-y: visible;
+    padding: 2rem 1.75rem;
   }
 }
 
