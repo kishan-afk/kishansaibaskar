@@ -9,6 +9,33 @@
 const projects = [
 
   {
+    id: 'project-06',
+    title: 'DELIVER: RETURN TO BASE',
+    category: 'Game Development · Fourth-Year B.Tech Project',
+    year: 'Aug 2026 – Dec 2026',
+    shortDescription: 'A science-fiction space survival game built in Unity where you balance fuel and ammunition under a strict weight limit to survive a 100,000 km one-way mission back to the mothership.',
+    description: `DELIVER: RETURN TO BASE is a science-fiction space survival game centred around a challenging one-way mission to retrieve a scientific sample from an alien world and safely return it to a mothership approximately 100,000 kilometres away.
+
+The core concept revolves around resource management and survival. Before departure, players must carefully balance fuel and ammunition within a strict spacecraft weight limit. During the journey, they navigate an unfamiliar alien environment, encounter hostile spacecraft, manage their resources and overcome environmental hazards to reach their destination.
+
+Developed using Unity and C#, the project combines spaceship mechanics, enemy AI, combat systems, resource management, low-poly environment design and cinematic storytelling. Particular attention was given to creating a cohesive visual identity through stylised alien landscapes, futuristic interfaces and an immersive mission briefing sequence.
+
+One of the biggest challenges was integrating multiple gameplay systems while maintaining consistent behaviour and performance. Learning and implementing unfamiliar Unity systems, debugging C# scripts, managing physics-based movement and connecting separate gameplay scenes required considerable experimentation.
+
+AI served as my primary development assistant throughout the project, supporting programming, debugging, technical research, visual ideation and cinematic prompt development. This project helped me explore an AI-assisted development workflow while strengthening my understanding of game design, interactive systems and real-time 3D development.`,
+    technologies: ['Game Development', 'Unity', 'C#', '3D Environment Design', 'AI-Assisted Development'],
+    contribution: 'Designed and developed the gameplay systems in Unity and C#, including spaceship mechanics, enemy AI, combat systems, resource management, low-poly alien environment design, futuristic UI, and mission briefing sequence using an AI-assisted development workflow.',
+    images: [
+      { src: 'public/assets/deliver-return-to-base/mission-loadout.jpg', alt: 'DELIVER: RETURN TO BASE — Mission loadout and weight management screen' },
+      { src: 'public/assets/deliver-return-to-base/gameplay-combat.jpg', alt: 'DELIVER: RETURN TO BASE — Combat encounter with hostile spacecraft and asteroids' },
+      { src: 'public/assets/deliver-return-to-base/gameplay-flight.jpg', alt: 'DELIVER: RETURN TO BASE — Flight across alien terrain with HUD and radar' },
+      { src: 'public/assets/deliver-return-to-base/launch-countdown.jpg', alt: 'DELIVER: RETURN TO BASE — Launch pad countdown sequence' },
+      { src: 'public/assets/deliver-return-to-base/unity-editor.jpg', alt: 'DELIVER: RETURN TO BASE — Unity 6 Editor scene setup' },
+      { src: 'public/assets/deliver-return-to-base/gameplay-video.mp4', alt: 'DELIVER: RETURN TO BASE — Gameplay recording' }
+    ]
+  },
+
+  {
     id: 'project-05',
     title: 'OTUKA — Animated Short Film',
     category: '3D Animation / Blender',
@@ -16,8 +43,7 @@ const projects = [
     demo: 'https://mahindraecolecentrale-my.sharepoint.com/:v:/g/personal/sc23ucom002_mahindrauniversity_edu_in/IQBlp4zA033KRK2Ddl6hk9UWAWXaZvfYeskt1VHKZDqh6oQ?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=3YKGjc',
     demoLabel: 'WATCH MOVIE ↗',
     watchLinkLabel: 'Otuka.mp4',
-    fullDescriptionOnCard: true,
-    shortDescription: '“A puppet with no soul, but with a true purpose.”',
+    shortDescription: '“A puppet with no soul, but with a true purpose.” An animated short film developed in Blender from an original story into a completed movie over four months.',
     description: `“A puppet with no soul, but with a true purpose.”
 
 Otuka is an animated short film that I developed from an original story into a completed movie over four months. The project began with pre-production, where I developed the storyline, screenplay, character concepts and environments. I also prepared a pitch deck presenting the narrative, visual direction, genre, estimated runtime and production references, which I presented to my mentors for approval.
@@ -412,11 +438,7 @@ function createCard(project) {
 
   const desc = document.createElement('p');
   desc.className = 'project-desc';
-  if (project.fullDescriptionOnCard) {
-    setDescriptionContent(desc, project.description || project.shortDescription || '', project);
-  } else {
-    desc.textContent = project.shortDescription;
-  }
+  desc.textContent = project.shortDescription;
 
   const gallerySection = createGallery(project);
 
