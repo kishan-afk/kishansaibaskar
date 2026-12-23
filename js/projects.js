@@ -9,6 +9,38 @@
 const projects = [
 
   {
+    id: 'project-05',
+    title: 'OTUKA — Animated Short Film',
+    category: '3D Animation / Blender',
+    year: 'Sep 2026 – Dec 2026',
+    demo: 'https://mahindraecolecentrale-my.sharepoint.com/:v:/g/personal/sc23ucom002_mahindrauniversity_edu_in/IQBlp4zA033KRK2Ddl6hk9UWAWXaZvfYeskt1VHKZDqh6oQ?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=3YKGjc',
+    demoLabel: 'WATCH MOVIE ↗',
+    watchLinkLabel: 'Otuka.mp4',
+    fullDescriptionOnCard: true,
+    shortDescription: '“A puppet with no soul, but with a true purpose.”',
+    description: `“A puppet with no soul, but with a true purpose.”
+
+Otuka is an animated short film that I developed from an original story into a completed movie over four months. The project began with pre-production, where I developed the storyline, screenplay, character concepts and environments. I also prepared a pitch deck presenting the narrative, visual direction, genre, estimated runtime and production references, which I presented to my mentors for approval.
+
+Following the pitch, I assembled a small team, with Aarushi and Parineetha (two of my trusted juniors) assisting with pre-production and modelling. Production involved extensive work in Blender, including environment modelling, particle systems, character rigging, weight painting, animation, lighting and rendering. I used Mixamo for character rigging and animation. One of the major challenges was optimising character models and vegetation while maintaining visual quality. I also experimented with camera compositions and render settings to improve efficiency.
+
+For post-production, I used Adobe Premiere Pro to assemble the rendered scenes and ElevenLabs for AI-generated dialogue due to limitations with the dubbing facilities. Time and resource constraints meant that facial animation, sound effects, background music and colour correction remained unfinished.
+
+Despite these challenges, Otuka became a complete learning experience in storytelling, filmmaking, 3D production and collaborative creative development.`,
+    technologies: ['Blender', 'Mixamo', 'Adobe Premiere Pro', 'ElevenLabs', '3D Animation', 'Character Rigging', 'Environment Modelling'],
+    contribution: 'Storyline, screenplay, pitch deck, character concepts, environment modelling, particle systems, character rigging, weight painting, animation, lighting, rendering, editing in Adobe Premiere Pro, and AI-generated dialogue using ElevenLabs. Assisted with pre-production and modelling by Aarushi and Parineetha.',
+    images: [
+      { src: 'public/assets/otuka/mountain-house-scene.jpg', alt: 'OTUKA — Stylized mountain cabin environment' },
+      { src: 'public/assets/otuka/sunflower-bench-scene.jpg', alt: 'OTUKA — Characters seated on the bench in the sunflower field' },
+      { src: 'public/assets/otuka/sunflower-overhead-shot.jpg', alt: 'OTUKA — Overhead shot of the sunflower field scene' },
+      { src: 'public/assets/otuka/grass-field-scene.jpg', alt: 'OTUKA — Character seated beside the tombstone in the grass field' },
+      { src: 'public/assets/otuka/forest-road-walk.jpg', alt: 'OTUKA — Characters walking along the forest road in Blender' },
+      { src: 'public/assets/otuka/blender-forest-scene.jpg', alt: 'OTUKA — Blender viewport, camera timeline, and leaf shader setup' },
+      { src: 'public/assets/otuka/character-rigging.jpg', alt: 'OTUKA — Character rigging and armature setup in Blender' }
+    ]
+  },
+
+  {
     id: 'project-01',
     title: 'MR Environment for Olfactive and Thermal Device',
     category: 'Mixed Reality development',
@@ -104,10 +136,24 @@ if (typeof window.makeLink !== 'function') {
     a.href = href;
     a.target = '_blank';
     a.rel = 'noopener noreferrer';
-    a.className = 'project-link' + (primary ? ' project-link-primary' : '');
+    a.className = 'project-link-btn' + (primary ? ' primary' : '');
     a.textContent = label;
     return a;
   };
+}
+
+function setDescriptionContent(el, text, project) {
+  const paragraphs = String(text || '')
+    .split(/\n\s*\n/)
+    .map(p => p.trim())
+    .filter(Boolean);
+
+  let html = paragraphs.map(p => escHtml(p)).join('<br><br>');
+  if (project && project.demo && project.watchLinkLabel) {
+    const watchHtml = `Watch the movie here. <a href="${escHtml(project.demo)}" target="_blank" rel="noopener noreferrer" class="accent" style="text-decoration: underline;">${escHtml(project.watchLinkLabel)}</a>`;
+    html = html ? `${html}<br><br>${watchHtml}` : watchHtml;
+  }
+  el.innerHTML = html;
 }
 
 const isVideoSrc = src => /\.(mp4|webm|ogg|mov)$/i.test(src);
@@ -277,7 +323,7 @@ function openModal(project, idx) {
   // right-hand information panel
   m.eyebrow.textContent = `${project.category}  ·  ${project.year}`;
   m.title.textContent = project.title;
-  m.desc.textContent = project.description || project.shortDescription || '';
+  setDescriptionContent(m.desc, project.description || project.shortDescription || '', project);
 
   m.tags.innerHTML = '';
   (project.technologies || []).forEach(t => {
@@ -292,7 +338,7 @@ function openModal(project, idx) {
   m.contribWrap.style.display = project.contribution ? '' : 'none';
 
   m.links.innerHTML = '';
-  [['github', 'GITHUB ↗', false], ['demo', 'DEMO ↗', true]].forEach(([key, label, primary]) => {
+  [['github', project.githubLabel || 'GITHUB ↗', false], ['demo', project.demoLabel || 'DEMO ↗', true]].forEach(([key, label, primary]) => {
     if (!project[key]) return;
     const a = document.createElement('a');
     a.href = project[key];
@@ -358,15 +404,19 @@ function createCard(project) {
 
   const actions = document.createElement('div');
   actions.className = 'project-actions';
-  if (project.github) actions.appendChild(makeLink(project.github, 'GITHUB ↗', false));
-  if (project.demo) actions.appendChild(makeLink(project.demo, 'DEMO ↗', true));
+  if (project.github) actions.appendChild(makeLink(project.github, project.githubLabel || 'GITHUB ↗', false));
+  if (project.demo) actions.appendChild(makeLink(project.demo, project.demoLabel || 'DEMO ↗', true));
 
   top.appendChild(info);
   top.appendChild(actions);
 
   const desc = document.createElement('p');
   desc.className = 'project-desc';
-  desc.textContent = project.shortDescription;
+  if (project.fullDescriptionOnCard) {
+    setDescriptionContent(desc, project.description || project.shortDescription || '', project);
+  } else {
+    desc.textContent = project.shortDescription;
+  }
 
   const gallerySection = createGallery(project);
 
